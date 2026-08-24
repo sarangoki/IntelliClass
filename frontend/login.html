@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliClass login — sign in to your classroom management account.">
+    <title>IntelliClass — Login</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="auth-body">
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Branding -->
+            <a href="index.html" class="brand brand-center" aria-label="IntelliClass home">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </a>
+
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to access your dashboard.</p>
+
+            <!-- Error / info message area -->
+            <div id="authMessage" class="auth-message" role="alert" hidden></div>
+
+            <!-- Login form -->
+            <form id="loginForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email"
+                           placeholder="you@intelliclass.edu" required
+                           aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password"
+                               autocomplete="current-password" placeholder="••••••••" required
+                               aria-required="true">
+                        <button type="button" class="password-toggle" id="passwordToggle"
+                                aria-label="Show or hide password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">
+                    <span class="btn-label">Sign In</span>
+                    <span class="btn-spinner" hidden>
+                        <span class="spinner spinner-sm"></span> Signing in…
+                    </span>
+                </button>
+            </form>
+
+            <!-- Demo hint (subtle, not prominent) -->
+            <details class="auth-hint">
+                <summary>Demo credentials</summary>
+                <p>Password for all demo accounts: <code>Password123!</code></p>
+                <ul class="demo-accounts">
+                    <li><span class="badge badge-admin">admin</span> admin@intelliclass.edu</li>
+                    <li><span class="badge badge-faculty">faculty</span> alice.faculty@intelliclass.edu</li>
+                    <li><span class="badge badge-student">student</span> sara.student@intelliclass.edu</li>
+                </ul>
+            </details>
+
+            <p class="auth-link">
+                <a href="index.html">← Back to home</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

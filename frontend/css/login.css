@@ -1,0 +1,218 @@
+/* =========================================================
+   IntelliClass — frontend/css/login.css
+   Login page styling.
+   Imports design tokens from design-system.css.
+   ========================================================= */
+
+.auth-body {
+    background-color: var(--background);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background accent */
+.auth-body::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.auth-body::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 50%;
+    height: 50%;
+    background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card {
+    background-color: var(--surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+}
+
+/* ----- Branding ----- */
+.brand-center {
+    justify-content: center;
+    margin-bottom: var(--space-md);
+}
+
+/* ----- Titles ----- */
+.auth-title {
+    text-align: center;
+    font-size: var(--fs-h2);
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    font-size: var(--fs-body);
+}
+
+/* ----- Form ----- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.auth-form .form-group {
+    margin-bottom: 0;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: var(--space-xs);
+}
+
+/* ----- Loading state ----- */
+.btn.is-loading {
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.btn.is-loading .btn-label {
+    display: none;
+}
+
+.btn.is-loading .btn-spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-spinner .spinner {
+    border-color: rgba(43, 43, 43, 0.3);
+    border-top-color: var(--text-primary);
+}
+
+/* ----- Message area ----- */
+.auth-message {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    margin-bottom: var(--space-md);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-message.is-error {
+    background-color: var(--danger-light);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.auth-message.is-info {
+    background-color: var(--info-light);
+    color: var(--info);
+    border-color: var(--info);
+}
+
+/* ----- Demo hint (subtle, collapsible) ----- */
+.auth-hint {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.auth-hint summary {
+    cursor: pointer;
+    font-weight: var(--fw-medium);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.auth-hint summary:hover {
+    color: var(--text-primary);
+}
+
+.auth-hint p {
+    margin-top: var(--space-xs);
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+.auth-hint code {
+    background-color: var(--surface-soft);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.demo-accounts {
+    margin-top: var(--space-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+}
+
+.demo-accounts li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ----- Link ----- */
+.auth-link {
+    text-align: center;
+    margin-top: var(--space-md);
+    font-size: var(--fs-small);
+}
+
+.auth-link a {
+    color: var(--primary-dark);
+    font-weight: var(--fw-medium);
+    transition: color var(--transition-fast);
+}
+
+.auth-link a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: var(--space-md);
+    }
+
+    .auth-title {
+        font-size: var(--fs-h3);
+    }
+}

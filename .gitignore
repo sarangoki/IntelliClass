@@ -1,0 +1,77 @@
+# =========================================================
+# IntelliClass — .gitignore
+# =========================================================
+
+# ----- Environment Variables -----
+.env
+.env.*
+!.env.example
+
+# ----- Node Dependencies -----
+node_modules/
+package-lock.json
+
+# ----- NPM/Yarn Logs -----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# ----- Logs -----
+logs/
+*.log
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ----- Runtime Data -----
+.node_repl_history
+.npm
+.eslintcache
+
+# ----- Build / Output -----
+dist/
+build/
+tmp/
+temp/
+
+# ----- Coverage & Testing -----
+coverage/
+.nyc_output/
+*.lcov
+
+# ----- OS Generated Files -----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----- Editors & IDEs -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# ----- Database Files -----
+*.sqlite
+*.sqlite3
+*.sql.bak
+db_setup_status.txt
+
+# ----- Miscellaneous -----
+*.orig
+*.bak
+*.tmp
+.cache/

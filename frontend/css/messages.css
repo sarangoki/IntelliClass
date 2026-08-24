@@ -1,0 +1,442 @@
+/* =========================================================
+   IntelliClass — frontend/css/messages.css
+   Shared messaging component styling — used by all dashboards.
+   Builds on top of each dashboard's existing variables (style.css).
+   ========================================================= */
+
+/* ----- Tabs ----- */
+.msg-tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.msg-tab {
+    padding: 0.6rem 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-soft);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-bottom: -2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.msg-tab:hover {
+    color: var(--color-text);
+    background-color: var(--color-bg-alt);
+}
+
+.msg-tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    background-color: transparent;
+}
+
+.msg-tab .msg-ico {
+    font-size: 0.95rem;
+}
+
+.msg-unread-badge {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 1.2rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ----- Content area ----- */
+.msg-content {
+    min-height: 200px;
+}
+
+.msg-loading {
+    color: var(--color-text-soft);
+    font-style: italic;
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.msg-empty {
+    color: var(--color-text-soft);
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    font-size: 1rem;
+}
+
+.msg-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+/* ----- Message list ----- */
+.msg-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.msg-item {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.msg-item:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+}
+
+.msg-item.is-unread {
+    border-left-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+.msg-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    flex-wrap: wrap;
+}
+
+.msg-item-from {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    color: var(--color-text);
+}
+
+.msg-item-date {
+    font-size: 0.78rem;
+    color: var(--color-text-soft);
+    white-space: nowrap;
+}
+
+.msg-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.msg-item-subject {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.msg-item-preview {
+    color: var(--color-text-soft);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.msg-role {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    background-color: var(--color-bg-alt);
+    color: var(--color-text-soft);
+}
+
+.msg-role-student { background-color: #dcfce7; color: #166534; }
+.msg-role-faculty { background-color: #dbeafe; color: #1d4ed8; }
+.msg-role-admin   { background-color: #fef3c7; color: #92400e; }
+
+.msg-read-mark {
+    font-size: 0.75rem;
+    color: #166534;
+    font-weight: 600;
+}
+
+.msg-unread-mark {
+    font-size: 0.75rem;
+    color: var(--color-text-soft);
+    font-style: italic;
+}
+
+/* ----- Compose form ----- */
+.msg-compose {
+    background-color: var(--color-white);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    max-width: 640px;
+}
+
+.msg-form-group {
+    margin-bottom: var(--space-md);
+}
+
+.msg-form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-text);
+}
+
+.msg-form-group input,
+.msg-form-group select,
+.msg-form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    transition: border-color var(--transition);
+}
+
+.msg-form-group input:focus,
+.msg-form-group select:focus,
+.msg-form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.msg-form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.msg-form-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: var(--space-sm);
+}
+
+.msg-form-error {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    margin-top: var(--space-sm);
+}
+
+/* ----- Message detail ----- */
+.msg-detail {
+    max-width: 720px;
+}
+
+.msg-detail-back {
+    margin-bottom: var(--space-sm);
+}
+
+.msg-detail-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.msg-detail-subject {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+}
+
+.msg-detail-meta {
+    background-color: var(--color-bg-soft);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    font-size: 0.88rem;
+    color: var(--color-text-soft);
+    line-height: 1.7;
+}
+
+.msg-detail-meta strong {
+    color: var(--color-text);
+}
+
+.msg-detail-body {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.msg-detail-actions {
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* ----- Topbar unread badge (shared across dashboards) ----- */
+.topbar-msg-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg-alt);
+    color: var(--color-text-soft);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.topbar-msg-badge:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.topbar-msg-badge .topbar-unread-count {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 999px;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-width: 1rem;
+    text-align: center;
+}
+
+/* ----- Notification summary cards ----- */
+.notif-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.notif-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    border-left: 4px solid var(--color-primary);
+}
+
+.notif-card-label {
+    color: var(--color-text-soft);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.notif-card-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+}
+
+.notif-card-value.is-zero {
+    color: var(--color-text-soft);
+}
+
+/* ----- Fallback toast (used if host dashboard doesn't have a #toast element) ----- */
+.msg-toast-fallback {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 200;
+    background-color: var(--color-text);
+    color: var(--color-white);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+    max-width: 360px;
+}
+
+.msg-toast-fallback.is-success { background-color: #166534; }
+.msg-toast-fallback.is-error   { background-color: #b91c1c; }
+
+/* ----- Responsive ----- */
+@media (max-width: 768px) {
+    .msg-tab {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+        justify-content: center;
+    }
+
+    .msg-item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+    }
+
+    .msg-item-date {
+        font-size: 0.72rem;
+    }
+
+    .msg-compose {
+        padding: var(--space-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .msg-tab {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .msg-unread-badge {
+        font-size: 0.65rem;
+        padding: 0.05rem 0.35rem;
+    }
+
+    .msg-item {
+        padding: 0.7rem 0.75rem;
+    }
+
+    .notif-card-value {
+        font-size: 1.3rem;
+    }
+}

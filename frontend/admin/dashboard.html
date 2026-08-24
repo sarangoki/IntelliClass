@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliClass admin dashboard.">
+    <title>IntelliClass — Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/messages.css">
+</head>
+<body class="admin-body">
+
+    <!-- ===== Top Navbar ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </a>
+            <div class="topbar-user">
+                <a href="#messages" class="topbar-msg-badge" id="topbarMsgBtn" title="Messages">
+                    <span>✉</span>
+                    <span class="topbar-unread-count" id="topbarUnreadBadge" hidden>0</span>
+                </a>
+                <span class="user-name" id="userName">…</span>
+                <span class="role-badge" id="userRole">admin</span>
+                <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <nav>
+                <a href="#" class="nav-item active" data-section="dashboard"><span class="nav-ico">◆</span> Dashboard</a>
+                <a href="#" class="nav-item" data-section="users"><span class="nav-ico">👥</span> Users</a>
+                <a href="#" class="nav-item" data-section="students"><span class="nav-ico">🎓</span> Students</a>
+                <a href="#" class="nav-item" data-section="faculty"><span class="nav-ico">👨‍🏫</span> Faculty</a>
+                <a href="#" class="nav-item" data-section="courses"><span class="nav-ico">📚</span> Courses</a>
+                <a href="#" class="nav-item" data-section="classrooms"><span class="nav-ico">🏫</span> Classrooms</a>
+                <a href="#" class="nav-item" data-section="timetable"><span class="nav-ico">⏱</span> Timetable</a>
+                <a href="#" class="nav-item" data-section="announcements"><span class="nav-ico">📢</span> Announcements</a>
+                <a href="#" class="nav-item" data-section="messages"><span class="nav-ico">✉</span> Messages</a>
+                <a href="#" class="nav-item" data-section="profile"><span class="nav-ico">👤</span> Profile</a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+        <main class="main-content">
+
+            <!-- ===================== DASHBOARD ===================== -->
+            <section class="view active" id="view-dashboard">
+                <h1 class="view-title">Admin Dashboard</h1>
+                <p class="view-sub" id="dashWelcome">Welcome, <strong>…</strong></p>
+
+                <div class="cards-grid">
+                    <div class="card stat-card"><div class="stat-label">Total Users</div><div class="stat-value" id="statUsers">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Students</div><div class="stat-value" id="statStudents">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Faculty</div><div class="stat-value" id="statFaculty">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Admins</div><div class="stat-value" id="statAdmins">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Courses</div><div class="stat-value" id="statCourses">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Classrooms</div><div class="stat-value" id="statClassrooms">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Enrollments</div><div class="stat-value" id="statEnrollments">…</div></div>
+                    <div class="card stat-card"><div class="stat-label">Active Users</div><div class="stat-value" id="statActive">…</div></div>
+                </div>
+
+                <div class="cards-grid cards-2">
+                    <div class="card">
+                        <div class="card-head"><h2>Recent Users</h2></div>
+                        <div class="card-body" id="dashRecentUsers"><div class="state-loading">Loading…</div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h2>Recent Courses</h2></div>
+                        <div class="card-body" id="dashRecentCourses"><div class="state-loading">Loading…</div></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>Recent Announcements</h2></div>
+                    <div class="card-body" id="dashRecentAnn"><div class="state-loading">Loading…</div></div>
+                </div>
+            </section>
+
+            <!-- ===================== USERS ===================== -->
+            <section class="view" id="view-users">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">User Management</h1>
+                        <p class="view-sub">Search, activate/deactivate, and change roles.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm addUserBtn" data-role="">Add User</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userSearch">Search</label>
+                                <input type="text" id="userSearch" placeholder="username, email, or name">
+                            </div>
+                            <div class="form-group">
+                                <label for="userRoleFilter">Role</label>
+                                <select id="userRoleFilter">
+                                    <option value="">— all —</option>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="userStatusFilter">Status</label>
+                                <select id="userStatusFilter">
+                                    <option value="">— all —</option>
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group-actions">
+                                <button type="button" class="btn btn-primary" id="userSearchBtn">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="usersTable">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="usersLoading" hidden>Loading users…</div>
+                        <div class="state-empty" id="usersEmpty" hidden>No users found.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== STUDENTS ===================== -->
+            <section class="view" id="view-students">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">Student Management</h1>
+                        <p class="view-sub">Read-only list of all students.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm addUserBtn" data-role="student">Add Student</button>
+                </div>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="studentsTable">
+                            <thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Program</th><th>Sem</th><th>Sec</th><th>Status</th><th></th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="studentsLoading">Loading students…</div>
+                        <div class="state-empty" id="studentsEmpty" hidden>No students found.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== FACULTY ===================== -->
+            <section class="view" id="view-faculty">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">Faculty Management</h1>
+                        <p class="view-sub">Read-only list of all faculty.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm addUserBtn" data-role="faculty">Add Faculty</button>
+                </div>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="facultyTable">
+                            <thead><tr><th>Faculty ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Courses</th><th>Status</th><th></th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="facultyLoading">Loading faculty…</div>
+                        <div class="state-empty" id="facultyEmpty" hidden>No faculty found.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== COURSES ===================== -->
+            <section class="view" id="view-courses">
+                <h1 class="view-title">Course Management</h1>
+                <p class="view-sub">Create, edit, and delete courses.</p>
+
+                <div class="card">
+                    <div class="card-head"><h2 id="courseFormTitle">Create Course</h2></div>
+                    <div class="card-body">
+                        <input type="hidden" id="courseEditId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="courseCode">Course Code</label>
+                                <input type="text" id="courseCode" placeholder="CS701">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseName">Course Name</label>
+                                <input type="text" id="courseName" placeholder="Cloud Computing">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseCredits">Credits</label>
+                                <input type="number" id="courseCredits" min="0.5" step="0.5" placeholder="4">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseSemester">Semester</label>
+                                <input type="number" id="courseSemester" min="1" max="12" placeholder="7">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseSection">Section</label>
+                                <input type="text" id="courseSection" placeholder="A">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseDept">Department</label>
+                                <input type="text" id="courseDept" placeholder="Computer Science">
+                            </div>
+                            <div class="form-group">
+                                <label for="courseFaculty">Faculty</label>
+                                <select id="courseFaculty"><option value="">— Select faculty —</option></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseDesc">Description</label>
+                            <textarea id="courseDesc" placeholder="Course description (optional)"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="courseResetBtn">Reset</button>
+                            <button type="button" class="btn btn-primary" id="courseSaveBtn">Create Course</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>All Courses</h2></div>
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="coursesTable">
+                            <thead><tr><th>Code</th><th>Name</th><th>Faculty</th><th>Sem</th><th>Students</th><th>Assignments</th><th></th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="coursesLoading">Loading courses…</div>
+                        <div class="state-empty" id="coursesEmpty" hidden>No courses found.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== CLASSROOMS ===================== -->
+            <section class="view" id="view-classrooms">
+                <h1 class="view-title">Classroom Management</h1>
+                <p class="view-sub">Create, edit, and delete classrooms.</p>
+
+                <div class="card">
+                    <div class="card-head"><h2 id="classroomFormTitle">Create Classroom</h2></div>
+                    <div class="card-body">
+                        <input type="hidden" id="classroomEditId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="crRoom">Room Number</label>
+                                <input type="text" id="crRoom" placeholder="A101">
+                            </div>
+                            <div class="form-group">
+                                <label for="crBuilding">Building</label>
+                                <input type="text" id="crBuilding" placeholder="Main Block">
+                            </div>
+                            <div class="form-group">
+                                <label for="crFloor">Floor</label>
+                                <input type="number" id="crFloor" min="-5" max="50" placeholder="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="crCapacity">Capacity</label>
+                                <input type="number" id="crCapacity" min="1" placeholder="60">
+                            </div>
+                            <div class="form-group">
+                                <label for="crType">Room Type</label>
+                                <select id="crType">
+                                    <option value="classroom">Classroom</option>
+                                    <option value="lab">Lab</option>
+                                    <option value="seminar_hall">Seminar Hall</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="crResetBtn">Reset</button>
+                            <button type="button" class="btn btn-primary" id="crSaveBtn">Create Classroom</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>All Classrooms</h2></div>
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="classroomsTable">
+                            <thead><tr><th>Room</th><th>Building</th><th>Floor</th><th>Capacity</th><th>Type</th><th>Timetable Refs</th><th></th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="classroomsLoading">Loading classrooms…</div>
+                        <div class="state-empty" id="classroomsEmpty" hidden>No classrooms found.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TIMETABLE ===================== -->
+            <section class="view" id="view-timetable">
+                <h1 class="view-title">Timetable Management</h1>
+                <p class="view-sub">Add/edit/delete timetable entries. Conflicts are detected server-side.</p>
+
+                <div class="card">
+                    <div class="card-head"><h2 id="ttFormTitle">Add Timetable Entry</h2></div>
+                    <div class="card-body">
+                        <input type="hidden" id="ttEditId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ttCourse">Course</label>
+                                <select id="ttCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ttClassroom">Classroom</label>
+                                <select id="ttClassroom"><option value="">— Select classroom —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ttDay">Day</label>
+                                <select id="ttDay">
+                                    <option value="1">Monday</option>
+                                    <option value="2">Tuesday</option>
+                                    <option value="3">Wednesday</option>
+                                    <option value="4">Thursday</option>
+                                    <option value="5">Friday</option>
+                                    <option value="6">Saturday</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ttStart">Start Time</label>
+                                <input type="time" id="ttStart">
+                            </div>
+                            <div class="form-group">
+                                <label for="ttEnd">End Time</label>
+                                <input type="time" id="ttEnd">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="ttResetBtn">Reset</button>
+                            <button type="button" class="btn btn-primary" id="ttSaveBtn">Add Entry</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>All Timetable Entries</h2></div>
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="ttTable">
+                            <thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Classroom</th><th></th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="ttLoading">Loading timetable…</div>
+                        <div class="state-empty" id="ttEmpty" hidden>No timetable entries.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ANNOUNCEMENTS ===================== -->
+            <section class="view" id="view-announcements">
+                <h1 class="view-title">Announcement Management</h1>
+                <p class="view-sub">Create global, role-targeted, or course-specific announcements.</p>
+
+                <div class="card">
+                    <div class="card-head"><h2 id="annFormTitle">Create Announcement</h2></div>
+                    <div class="card-body">
+                        <input type="hidden" id="annEditId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="annTarget">Target Role</label>
+                                <select id="annTarget">
+                                    <option value="">Everyone (global)</option>
+                                    <option value="student">Students only</option>
+                                    <option value="faculty">Faculty only</option>
+                                    <option value="admin">Admins only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="annCourse">Course (optional)</label>
+                                <select id="annCourse"><option value="">— None (global) —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="annPublished">Published At (optional)</label>
+                                <input type="datetime-local" id="annPublished">
+                            </div>
+                            <div class="form-group">
+                                <label for="annExpires">Expires At (optional)</label>
+                                <input type="datetime-local" id="annExpires">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="annTitle">Title</label>
+                            <input type="text" id="annTitle" placeholder="Announcement title">
+                        </div>
+                        <div class="form-group">
+                            <label for="annContent">Content</label>
+                            <textarea id="annContent" placeholder="Announcement content"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-ghost" id="annResetBtn">Reset</button>
+                            <button type="button" class="btn btn-primary" id="annSaveBtn">Post Announcement</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>All Announcements</h2></div>
+                    <div class="card-body" id="annList"><div class="state-loading">Loading…</div></div>
+                </div>
+            </section>
+
+            <!-- ===================== PROFILE ===================== -->
+            <section class="view" id="view-profile">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">My Profile</h1>
+                        <p class="view-sub">Your profile information.</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-ghost btn-sm" id="changePasswordBtn">Change Password</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+                <div class="card profile-card" id="profileCard"><div class="state-loading">Loading profile…</div></div>
+            </section>
+
+            <!-- ===================== MESSAGES ===================== -->
+            <section class="view" id="view-messages">
+                <h1 class="view-title">Messages</h1>
+                <p class="view-sub">System-level communication with active users.</p>
+                <div class="card">
+                    <div class="card-body" id="messagesContainer"></div>
+                </div>
+            </section>
+
+            <div class="toast" id="toast" hidden></div>
+        </main>
+    </div>
+
+    <!-- ===== Generic Modal ===== -->
+    <div class="modal-backdrop" id="modal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="modalTitle">Detail</h3>
+                <button type="button" class="icon-btn" id="modalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Edit Profile Modal ===== -->
+    <div class="modal-backdrop" id="editProfileModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Edit Profile</h3>
+                <button type="button" class="icon-btn" id="editProfileModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epFirstName">First Name</label>
+                        <input type="text" id="epFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label for="epLastName">Last Name</label>
+                        <input type="text" id="epLastName">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epPhone">Phone</label>
+                        <input type="text" id="epPhone">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="editProfileCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="editProfileSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Add User Modal ===== -->
+    <div class="modal-backdrop" id="addUserModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Add User</h3>
+                <button type="button" class="icon-btn" id="addUserModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="auUsername">Username *</label>
+                        <input type="text" id="auUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auEmail">Email *</label>
+                        <input type="email" id="auEmail" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="auPassword">Password *</label>
+                        <input type="password" id="auPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auRole">Role *</label>
+                        <select id="auRole" required>
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="auFirstName">First Name *</label>
+                        <input type="text" id="auFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auLastName">Last Name *</label>
+                        <input type="text" id="auLastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="auPhone">Phone</label>
+                        <input type="text" id="auPhone">
+                    </div>
+                </div>
+                <!-- Extra fields based on role -->
+                <div id="auStudentFields" hidden>
+                    <hr>
+                    <h4>Student Profile</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="auStuId">Student ID</label>
+                            <input type="text" id="auStuId">
+                        </div>
+                        <div class="form-group">
+                            <label for="auStuDept">Department</label>
+                            <input type="text" id="auStuDept">
+                        </div>
+                    </div>
+                </div>
+                <div id="auFacultyFields" hidden>
+                    <hr>
+                    <h4>Faculty Profile</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="auFacId">Faculty ID</label>
+                            <input type="text" id="auFacId">
+                        </div>
+                        <div class="form-group">
+                            <label for="auFacDept">Department</label>
+                            <input type="text" id="auFacDept">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions" style="margin-top: 1rem;">
+                    <button type="button" class="btn btn-ghost" id="addUserCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="addUserSaveBtn">Create User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Change Password Modal ===== -->
+    <div class="modal-backdrop" id="changePasswordModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Change Password</h3>
+                <button type="button" class="icon-btn" id="changePasswordModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cpCurrent">Current Password</label>
+                    <input type="password" id="cpCurrent" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpNew">New Password</label>
+                    <input type="password" id="cpNew" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpConfirm">Confirm New Password</label>
+                    <input type="password" id="cpConfirm" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="changePasswordCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="changePasswordSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/messages.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

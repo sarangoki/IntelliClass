@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliClass student dashboard.">
+    <title>IntelliClass — Student Dashboard</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="stylesheet" href="../css/messages.css">
+</head>
+<body class="student-body">
+
+    <!-- ===== Top Navbar ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </a>
+            <div class="topbar-user">
+                <a href="#messages" class="topbar-msg-badge" id="topbarMsgBtn" title="Messages">
+                    <span>✉</span>
+                    <span class="topbar-unread-count" id="topbarUnreadBadge" hidden>0</span>
+                </a>
+                <span class="user-name" id="userName">…</span>
+                <span class="role-badge" id="userRole">student</span>
+                <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <nav>
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-ico">◆</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="courses">
+                    <span class="nav-ico">▤</span> Courses
+                </a>
+                <a href="#" class="nav-item" data-section="attendance">
+                    <span class="nav-ico">✓</span> Attendance
+                </a>
+                <a href="#" class="nav-item" data-section="assignments">
+                    <span class="nav-ico">📄</span> Assignments
+                </a>
+                <a href="#" class="nav-item" data-section="marks">
+                    <span class="nav-ico">★</span> Marks
+                </a>
+                <a href="#" class="nav-item" data-section="timetable">
+                    <span class="nav-ico">⏱</span> Timetable
+                </a>
+                <a href="#" class="nav-item" data-section="announcements">
+                    <span class="nav-ico">📢</span> Announcements
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <span class="nav-ico">✉</span> Messages
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <span class="nav-ico">👤</span> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ===== Sidebar overlay (mobile) ===== -->
+        <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+        <!-- ===== Main content ===== -->
+        <main class="main-content">
+
+            <!-- ===================== DASHBOARD ===================== -->
+            <section class="view active" id="view-dashboard">
+                <h1 class="view-title">Dashboard</h1>
+                <p class="view-sub" id="dashWelcome">Welcome back, <strong>…</strong></p>
+
+                <div class="cards-grid" id="dashCards">
+                    <div class="card stat-card">
+                        <div class="stat-label">Total Courses</div>
+                        <div class="stat-value" id="statCourses">…</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Attendance</div>
+                        <div class="stat-value" id="statAttendance">…</div>
+                        <div class="stat-sub" id="statAttendanceSub"></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Pending Assignments</div>
+                        <div class="stat-value" id="statPending">…</div>
+                        <div class="stat-sub" id="statAssignSub"></div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Average Marks</div>
+                        <div class="stat-value" id="statAvgMarks">…</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Recent Announcements</h2>
+                    </div>
+                    <div class="card-body" id="dashAnnouncements">
+                        <div class="state-loading">Loading announcements…</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== COURSES ===================== -->
+            <section class="view" id="view-courses">
+                <h1 class="view-title">My Courses</h1>
+                <p class="view-sub">Courses you are currently enrolled in.</p>
+                <div class="cards-grid" id="coursesGrid">
+                    <div class="state-loading">Loading courses…</div>
+                </div>
+            </section>
+
+            <!-- ===================== ATTENDANCE ===================== -->
+            <section class="view" id="view-attendance">
+                <h1 class="view-title">Attendance</h1>
+                <p class="view-sub">Your attendance summary across enrolled courses.</p>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="attendanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Course</th><th>Total</th><th>Present</th>
+                                    <th>Absent</th><th>Late</th><th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="attendanceLoading">Loading attendance…</div>
+                        <div class="state-empty" id="attendanceEmpty" hidden>No attendance records yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ASSIGNMENTS ===================== -->
+            <section class="view" id="view-assignments">
+                <h1 class="view-title">Assignments</h1>
+                <p class="view-sub">Assignments from your enrolled courses.</p>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="assignmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Course</th><th>Assignment</th><th>Due</th>
+                                    <th>Status</th><th>Marks</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="assignmentsLoading">Loading assignments…</div>
+                        <div class="state-empty" id="assignmentsEmpty" hidden>No assignments yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== MARKS ===================== -->
+            <section class="view" id="view-marks">
+                <h1 class="view-title">Marks</h1>
+                <p class="view-sub">All your assessment results.</p>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="marksTable">
+                            <thead>
+                                <tr>
+                                    <th>Course</th><th>Assessment</th><th>Type</th>
+                                    <th>Marks</th><th>Max</th><th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="marksLoading">Loading marks…</div>
+                        <div class="state-empty" id="marksEmpty" hidden>No marks recorded yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TIMETABLE ===================== -->
+            <section class="view" id="view-timetable">
+                <h1 class="view-title">Weekly Timetable</h1>
+                <p class="view-sub">Classes scheduled for your enrolled courses.</p>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="timetableTable">
+                            <thead>
+                                <tr>
+                                    <th>Day</th><th>Time</th><th>Course</th>
+                                    <th>Room</th><th>Faculty</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="timetableLoading">Loading timetable…</div>
+                        <div class="state-empty" id="timetableEmpty" hidden>No timetable entries.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ANNOUNCEMENTS ===================== -->
+            <section class="view" id="view-announcements">
+                <h1 class="view-title">Announcements</h1>
+                <p class="view-sub">Updates relevant to you.</p>
+                <div class="cards-grid cards-1" id="announcementsList">
+                    <div class="state-loading">Loading announcements…</div>
+                </div>
+            </section>
+
+            <!-- ===================== MESSAGES ===================== -->
+            <section class="view" id="view-messages">
+                <h1 class="view-title">Messages</h1>
+                <p class="view-sub">Communicate with your faculty.</p>
+                <div class="card">
+                    <div class="card-body" id="messagesContainer"></div>
+                </div>
+            </section>
+
+            <!-- ===================== PROFILE ===================== -->
+            <section class="view" id="view-profile">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">My Profile</h1>
+                        <p class="view-sub">Your profile information.</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-ghost btn-sm" id="changePasswordBtn">Change Password</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+                <div class="card profile-card" id="profileCard">
+                    <div class="state-loading">Loading profile…</div>
+                </div>
+            </section>
+
+            <!-- ===== Toast (notifications) ===== -->
+            <div class="toast" id="toast" hidden></div>
+        </main>
+    </div>
+
+    <!-- ===== Assignment Submission Modal ===== -->
+    <div class="modal-backdrop" id="submitModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="submitModalTitle">Submit Assignment</h3>
+                <button type="button" class="icon-btn" id="submitModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="submitModalBody">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Edit Profile Modal ===== -->
+    <div class="modal-backdrop" id="editProfileModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Edit Profile</h3>
+                <button type="button" class="icon-btn" id="editProfileModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epFirstName">First Name</label>
+                        <input type="text" id="epFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label for="epLastName">Last Name</label>
+                        <input type="text" id="epLastName">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epPhone">Phone</label>
+                        <input type="text" id="epPhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epDepartment">Department</label>
+                        <input type="text" id="epDepartment">
+                    </div>
+                    <div class="form-group">
+                        <label for="epProgram">Program</label>
+                        <input type="text" id="epProgram">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epSemester">Semester</label>
+                        <input type="number" id="epSemester">
+                    </div>
+                    <div class="form-group">
+                        <label for="epSection">Section</label>
+                        <input type="text" id="epSection">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="editProfileCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="editProfileSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Change Password Modal ===== -->
+    <div class="modal-backdrop" id="changePasswordModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Change Password</h3>
+                <button type="button" class="icon-btn" id="changePasswordModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cpCurrent">Current Password</label>
+                    <input type="password" id="cpCurrent" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpNew">New Password</label>
+                    <input type="password" id="cpNew" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpConfirm">Confirm New Password</label>
+                    <input type="password" id="cpConfirm" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="changePasswordCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="changePasswordSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/messages.js"></script>
+    <script src="../js/student.js"></script>
+</body>
+</html>

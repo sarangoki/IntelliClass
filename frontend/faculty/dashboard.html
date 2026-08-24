@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliClass faculty dashboard.">
+    <title>IntelliClass — Faculty Dashboard</title>
+    <link rel="stylesheet" href="../css/design-system.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/faculty.css">
+    <link rel="stylesheet" href="../css/messages.css">
+</head>
+<body class="faculty-body">
+
+    <!-- ===== Top Navbar ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button type="button" class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </a>
+            <div class="topbar-user">
+                <a href="#messages" class="topbar-msg-badge" id="topbarMsgBtn" title="Messages">
+                    <span>✉</span>
+                    <span class="topbar-unread-count" id="topbarUnreadBadge" hidden>0</span>
+                </a>
+                <span class="user-name" id="userName">…</span>
+                <span class="role-badge" id="userRole">faculty</span>
+                <button type="button" class="btn btn-primary btn-sm" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <!-- ===== Sidebar ===== -->
+        <aside class="sidebar" id="sidebar">
+            <nav>
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-ico">◆</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="courses">
+                    <span class="nav-ico">▤</span> My Courses
+                </a>
+                <a href="#" class="nav-item" data-section="attendance">
+                    <span class="nav-ico">✓</span> Attendance
+                </a>
+                <a href="#" class="nav-item" data-section="assignments">
+                    <span class="nav-ico">📄</span> Assignments
+                </a>
+                <a href="#" class="nav-item" data-section="submissions">
+                    <span class="nav-ico">📥</span> Submissions
+                </a>
+                <a href="#" class="nav-item" data-section="marks">
+                    <span class="nav-ico">★</span> Marks
+                </a>
+                <a href="#" class="nav-item" data-section="timetable">
+                    <span class="nav-ico">⏱</span> Timetable
+                </a>
+                <a href="#" class="nav-item" data-section="announcements">
+                    <span class="nav-ico">📢</span> Announcements
+                </a>
+                <a href="#" class="nav-item" data-section="messages">
+                    <span class="nav-ico">✉</span> Messages
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <span class="nav-ico">👤</span> Profile
+                </a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+        <!-- ===== Main content ===== -->
+        <main class="main-content">
+
+            <!-- ===================== DASHBOARD ===================== -->
+            <section class="view active" id="view-dashboard">
+                <h1 class="view-title">Dashboard</h1>
+                <p class="view-sub" id="dashWelcome">Welcome, <strong>…</strong></p>
+
+                <div class="cards-grid">
+                    <div class="card stat-card">
+                        <div class="stat-label">Courses</div>
+                        <div class="stat-value" id="statCourses">…</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Students</div>
+                        <div class="stat-value" id="statStudents">…</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Assignments</div>
+                        <div class="stat-value" id="statAssignments">…</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Pending Submissions</div>
+                        <div class="stat-value" id="statPending">…</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-label">Average Attendance</div>
+                        <div class="stat-value" id="statAttendance">…</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>Recent Assignments</h2></div>
+                    <div class="card-body" id="dashAssignments">
+                        <div class="state-loading">Loading…</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>Recent Announcements</h2></div>
+                    <div class="card-body" id="dashAnnouncements">
+                        <div class="state-loading">Loading…</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== COURSES ===================== -->
+            <section class="view" id="view-courses">
+                <h1 class="view-title">My Courses</h1>
+                <p class="view-sub">Courses you teach.</p>
+                <div class="cards-grid" id="coursesGrid">
+                    <div class="state-loading">Loading courses…</div>
+                </div>
+            </section>
+
+            <!-- ===================== ATTENDANCE ===================== -->
+            <section class="view" id="view-attendance">
+                <h1 class="view-title">Attendance Management</h1>
+                <p class="view-sub">Mark and update attendance for your courses.</p>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="attCourse">Course</label>
+                                <select id="attCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="attDate">Date</label>
+                                <input type="date" id="attDate">
+                            </div>
+                            <div class="form-group form-group-actions">
+                                <button type="button" class="btn btn-primary" id="loadAttBtn">Load Students</button>
+                                <button type="button" class="btn btn-primary" id="saveAttBtn" disabled>Save Attendance</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="attTable">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th><th>Name</th><th>Status</th><th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="attLoading" hidden>Loading students…</div>
+                        <div class="state-empty" id="attEmpty" hidden>Select a course and date above to load students.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ASSIGNMENTS ===================== -->
+            <section class="view" id="view-assignments">
+                <h1 class="view-title">Assignments</h1>
+                <p class="view-sub">Create and manage assignments for your courses.</p>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Create Assignment</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="asgCourse">Course</label>
+                                <select id="asgCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="asgTitle">Title</label>
+                                <input type="text" id="asgTitle" placeholder="Assignment title">
+                            </div>
+                            <div class="form-group">
+                                <label for="asgDue">Due Date</label>
+                                <input type="datetime-local" id="asgDue">
+                            </div>
+                            <div class="form-group">
+                                <label for="asgMax">Max Marks</label>
+                                <input type="number" id="asgMax" min="1" step="0.5" placeholder="e.g. 100">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="asgDesc">Description</label>
+                            <textarea id="asgDesc" placeholder="Assignment description (optional)"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="createAsgBtn">Create Assignment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Existing Assignments</h2>
+                        <select id="asgListCourse" style="max-width:280px"><option value="">— Select course to view —</option></select>
+                    </div>
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="asgTable">
+                            <thead>
+                                <tr>
+                                    <th>Title</th><th>Due Date</th><th>Max</th>
+                                    <th>Submissions</th><th>Graded</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="asgLoading" hidden>Loading assignments…</div>
+                        <div class="state-empty" id="asgEmpty" hidden>Select a course above to view its assignments.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== SUBMISSIONS ===================== -->
+            <section class="view" id="view-submissions">
+                <h1 class="view-title">Submissions</h1>
+                <p class="view-sub">View and grade student submissions.</p>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="subCourse">Course</label>
+                                <select id="subCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subAssignment">Assignment</label>
+                                <select id="subAssignment"><option value="">— Select assignment —</option></select>
+                            </div>
+                            <div class="form-group form-group-actions">
+                                <button type="button" class="btn btn-primary" id="loadSubsBtn">Load Submissions</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="subTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th><th>Submitted At</th><th>Status</th>
+                                    <th>Marks</th><th>Feedback</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="subLoading" hidden>Loading submissions…</div>
+                        <div class="state-empty" id="subEmpty" hidden>Select a course and assignment above.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== MARKS ===================== -->
+            <section class="view" id="view-marks">
+                <h1 class="view-title">Marks Management</h1>
+                <p class="view-sub">Create and edit marks for your courses.</p>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Add Mark</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="markCourse">Course</label>
+                                <select id="markCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="markStudent">Student</label>
+                                <select id="markStudent"><option value="">— Select course first —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="markType">Assessment Type</label>
+                                <select id="markType">
+                                    <option value="internal">Internal</option>
+                                    <option value="assignment">Assignment</option>
+                                    <option value="model_exam">Model Exam</option>
+                                    <option value="final">Final</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="markName">Assessment Name</label>
+                                <input type="text" id="markName" placeholder="e.g. Internal Test 1">
+                            </div>
+                            <div class="form-group">
+                                <label for="markObtained">Marks Obtained</label>
+                                <input type="number" id="markObtained" min="0" step="0.5" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="markMax">Max Marks</label>
+                                <input type="number" id="markMax" min="1" step="0.5" placeholder="e.g. 50">
+                            </div>
+                            <div class="form-group">
+                                <label for="markRemarks">Remarks</label>
+                                <input type="text" id="markRemarks" placeholder="optional">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="createMarkBtn">Add Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h2>Existing Marks</h2>
+                        <select id="markListCourse" style="max-width:280px"><option value="">— Select course to view —</option></select>
+                    </div>
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="markTable">
+                            <thead>
+                                <tr>
+                                    <th>Student</th><th>Assessment</th><th>Type</th>
+                                    <th>Obtained</th><th>Max</th><th>Remarks</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="markLoading" hidden>Loading marks…</div>
+                        <div class="state-empty" id="markEmpty" hidden>Select a course above to view marks.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== TIMETABLE ===================== -->
+            <section class="view" id="view-timetable">
+                <h1 class="view-title">Weekly Timetable</h1>
+                <p class="view-sub">Class schedule for your courses.</p>
+                <div class="card">
+                    <div class="card-body table-wrap">
+                        <table class="data-table" id="ttTable">
+                            <thead>
+                                <tr>
+                                    <th>Day</th><th>Time</th><th>Course</th>
+                                    <th>Room</th><th>Building</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div class="state-loading" id="ttLoading">Loading timetable…</div>
+                        <div class="state-empty" id="ttEmpty" hidden>No timetable entries.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== ANNOUNCEMENTS ===================== -->
+            <section class="view" id="view-announcements">
+                <h1 class="view-title">Announcements</h1>
+                <p class="view-sub">Create course announcements and view relevant updates.</p>
+
+                <div class="card">
+                    <div class="card-head"><h2>Create Announcement</h2></div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="annCourse">Course</label>
+                                <select id="annCourse"><option value="">— Select course —</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="annTarget">Target Role</label>
+                                <select id="annTarget">
+                                    <option value="">Everyone (enrolled students + faculty)</option>
+                                    <option value="student">Students only</option>
+                                    <option value="faculty">Faculty only</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="annExpires">Expires At (optional)</label>
+                                <input type="datetime-local" id="annExpires">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="annTitle">Title</label>
+                            <input type="text" id="annTitle" placeholder="Announcement title">
+                        </div>
+                        <div class="form-group">
+                            <label for="annContent">Content</label>
+                            <textarea id="annContent" placeholder="Announcement content"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" id="createAnnBtn">Post Announcement</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>Recent Announcements</h2></div>
+                    <div class="card-body" id="annList">
+                        <div class="state-loading">Loading…</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== PROFILE ===================== -->
+            <section class="view" id="view-profile">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                    <div>
+                        <h1 class="view-title" style="margin-bottom: 0;">My Profile</h1>
+                        <p class="view-sub">Your profile information.</p>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-ghost btn-sm" id="changePasswordBtn">Change Password</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+                <div class="card profile-card" id="profileCard">
+                    <div class="state-loading">Loading profile…</div>
+                </div>
+            </section>
+
+            <!-- ===================== MESSAGES ===================== -->
+            <section class="view" id="view-messages">
+                <h1 class="view-title">Messages</h1>
+                <p class="view-sub">Communicate with your students and peers.</p>
+                <div class="card">
+                    <div class="card-body" id="messagesContainer"></div>
+                </div>
+            </section>
+
+            <!-- ===== Toast ===== -->
+            <div class="toast" id="toast" hidden></div>
+        </main>
+    </div>
+
+    <!-- ===== Grade Submission Modal ===== -->
+    <div class="modal-backdrop" id="gradeModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="gradeModalTitle">Grade Submission</h3>
+                <button type="button" class="icon-btn" id="gradeModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="gradeModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Edit Assignment Modal ===== -->
+    <div class="modal-backdrop" id="asgModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="asgModalTitle">Edit Assignment</h3>
+                <button type="button" class="icon-btn" id="asgModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="asgModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Edit Mark Modal ===== -->
+    <div class="modal-backdrop" id="markModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Edit Mark</h3>
+                <button type="button" class="icon-btn" id="markModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body" id="markModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Edit Profile Modal ===== -->
+    <div class="modal-backdrop" id="editProfileModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Edit Profile</h3>
+                <button type="button" class="icon-btn" id="editProfileModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epFirstName">First Name</label>
+                        <input type="text" id="epFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label for="epLastName">Last Name</label>
+                        <input type="text" id="epLastName">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epPhone">Phone</label>
+                        <input type="text" id="epPhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epDepartment">Department</label>
+                        <input type="text" id="epDepartment">
+                    </div>
+                    <div class="form-group">
+                        <label for="epDesignation">Designation</label>
+                        <input type="text" id="epDesignation">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="epSpecialization">Specialization</label>
+                        <input type="text" id="epSpecialization">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="editProfileCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="editProfileSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Change Password Modal ===== -->
+    <div class="modal-backdrop" id="changePasswordModal" hidden>
+        <div class="modal">
+            <div class="modal-head">
+                <h3>Change Password</h3>
+                <button type="button" class="icon-btn" id="changePasswordModalClose" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="cpCurrent">Current Password</label>
+                    <input type="password" id="cpCurrent" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpNew">New Password</label>
+                    <input type="password" id="cpNew" required>
+                </div>
+                <div class="form-group">
+                    <label for="cpConfirm">Confirm New Password</label>
+                    <input type="password" id="cpConfirm" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="changePasswordCancelBtn">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="changePasswordSaveBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/messages.js"></script>
+    <script src="../js/faculty.js"></script>
+</body>
+</html>

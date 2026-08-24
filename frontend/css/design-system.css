@@ -1,0 +1,962 @@
+/* =========================================================
+   IntelliClass — Design System
+   The single source of truth for all visual design tokens.
+
+   PRIMARY BRAND COLOR: #F1C27D
+   Design direction: Modern, Clean, Professional, Academic, Warm
+
+   This file defines CSS variables (design tokens) and base
+   component styles that are shared across all pages —
+   landing, login, student/faculty/admin dashboards, and
+   the messaging component.
+
+   All other CSS files should reference these variables
+   instead of hardcoding colors, spacing, or radii.
+   ========================================================= */
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+    /* ----- Brand Colors ----- */
+    --primary: #F1C27D;
+    --primary-dark: #D9A85B;
+    --primary-light: #F8DDAF;
+    --primary-soft: #FFF4E1;
+
+    /* ----- Surfaces & Background ----- */
+    --background: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-soft: #F7F5F0;
+
+    /* ----- Text Colors ----- */
+    --text-primary: #2B2B2B;
+    --text-secondary: #6B6B6B;
+    --text-muted: #8A8A8A;
+
+    /* ----- Border ----- */
+    --border: #E6E2DA;
+
+    /* ----- Semantic Colors ----- */
+    --success: #3F8F5F;
+    --success-light: #E6F4EA;
+    --warning: #C58A2A;
+    --warning-light: #FDF3E3;
+    --danger: #C94A4A;
+    --danger-light: #FBEAEA;
+    --info: #4A78A8;
+    --info-light: #E8F0F8;
+
+    /* ----- Shadows ----- */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+    --shadow: rgba(0,0,0,0.08);
+
+    /* ----- Border Radius ----- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    /* ----- Spacing Scale ----- */
+    --space-xs: 0.5rem;   /* 8px */
+    --space-sm: 0.75rem;  /* 12px */
+    --space-md: 1.5rem;   /* 24px */
+    --space-lg: 2.5rem;   /* 40px */
+    --space-xl: 4rem;     /* 64px */
+
+    /* ----- Typography ----- */
+    --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --fs-h1: 2.25rem;     /* 36px */
+    --fs-h2: 1.625rem;    /* 26px */
+    --fs-h3: 1.25rem;     /* 20px */
+    --fs-body: 0.95rem;   /* 15px */
+    --fs-small: 0.8125rem;/* 13px */
+    --fs-xs: 0.75rem;     /* 12px */
+
+    --fw-normal: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    --lh-tight: 1.25;
+    --lh-normal: 1.5;
+    --lh-relaxed: 1.65;
+
+    /* ----- Transitions ----- */
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+
+    /* ----- Layout ----- */
+    --container-max: 1200px;
+    --sidebar-width: 240px;
+    --topbar-height: 60px;
+
+    /* ----- Focus Ring (accessibility) ----- */
+    --focus-ring: 0 0 0 3px rgba(241, 194, 125, 0.35);
+
+    /* ----- Backward-compatible aliases -----
+       These map the old --color-* variable names used by
+       dashboard.css, student.css, faculty.css, admin.css, and
+       messages.css to the new design system tokens. This allows
+       existing CSS files to work without modification while
+       new code uses the canonical token names.
+    */
+    --color-primary: var(--primary);
+    --color-primary-dark: var(--primary-dark);
+    --color-primary-light: var(--primary-light);
+    --color-accent: var(--primary);
+    --color-text: var(--text-primary);
+    --color-text-soft: var(--text-secondary);
+    --color-bg: var(--background);
+    --color-bg-soft: var(--surface-soft);
+    --color-bg-alt: var(--surface-soft);
+    --color-border: var(--border);
+    --color-white: var(--surface);
+    --font-heading: var(--font-body);
+    --transition: var(--transition-fast);
+    --container-width: var(--container-max);
+}
+
+/* =========================================================
+   2. BASE RESET & TYPOGRAPHY
+   ========================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    line-height: var(--lh-normal);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    color: var(--text-primary);
+    background-color: var(--background);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-bold);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+p { color: var(--text-secondary); }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+ul, ol { list-style: none; }
+
+/* =========================================================
+   3. FOCUS STATES (accessibility — visible on all interactive elements)
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+}
+
+/* =========================================================
+   4. BUTTON SYSTEM
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-body);
+    transition: all var(--transition-fast);
+    border: 2px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--text-primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-secondary {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-soft);
+    border-color: var(--text-muted);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #b83e3e;
+    border-color: #b83e3e;
+}
+
+.btn-success {
+    background-color: var(--success);
+    color: #fff;
+    border-color: var(--success);
+}
+
+.btn-success:hover:not(:disabled) {
+    background-color: #357a50;
+    border-color: #357a50;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: var(--surface-soft);
+    color: var(--text-primary);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.85rem;
+    font-size: var(--fs-small);
+}
+
+.btn-lg {
+    padding: 0.8rem 1.75rem;
+    font-size: 1.05rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Text-link button (inline action) */
+.btn-link {
+    background: none;
+    color: var(--primary-dark);
+    font-weight: var(--fw-semibold);
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.btn-link:hover {
+    background-color: var(--primary-soft);
+}
+
+.btn-link.danger {
+    color: var(--danger);
+}
+
+.btn-link.danger:hover {
+    background-color: var(--danger-light);
+}
+
+.btn-link.success {
+    color: var(--success);
+}
+
+.btn-link.success:hover {
+    background-color: var(--success-light);
+}
+
+/* Icon button */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0.4rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+    background-color: var(--surface-soft);
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   5. CARD SYSTEM
+   ========================================================= */
+
+.card {
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.card-head h2 {
+    font-size: var(--fs-h3);
+    margin: 0;
+}
+
+.card-body {
+    color: var(--text-secondary);
+}
+
+/* Stat card (dashboard summary) */
+.stat-card {
+    text-align: left;
+    transition: box-shadow var(--transition-fast);
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+    font-weight: var(--fw-semibold);
+}
+
+.stat-value {
+    font-size: 1.85rem;
+    font-weight: var(--fw-bold);
+    color: var(--primary-dark);
+    line-height: 1;
+}
+
+.stat-sub {
+    margin-top: 0.4rem;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   6. FORM SYSTEM
+   ========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: var(--space-sm);
+}
+
+.form-group label {
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-small);
+    color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-body);
+    font-family: inherit;
+    color: var(--text-primary);
+    background-color: var(--surface);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    background-color: var(--surface-soft);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+}
+
+.form-actions {
+    margin-top: var(--space-sm);
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.form-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.form-error {
+    color: var(--danger);
+    background-color: var(--danger-light);
+    border: 1px solid var(--danger);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-small);
+    margin-top: var(--space-xs);
+}
+
+/* Password input wrapper (show/hide toggle) */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 2.75rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.35rem;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast);
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   7. TABLE SYSTEM
+   ========================================================= */
+
+.table-wrap {
+    overflow-x: auto;
+    padding: 0;
+    border-radius: var(--radius-md);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body);
+}
+
+.data-table thead th {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--surface-soft);
+    color: var(--text-secondary);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.data-table tbody td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--surface-soft);
+}
+
+/* =========================================================
+   8. STATUS BADGES (color + text — never color alone)
+   ========================================================= */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    text-transform: capitalize;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.badge-success, .badge-present, .badge-graded, .badge-active, .badge-submitted {
+    background-color: var(--success-light);
+    color: var(--success);
+}
+
+.badge-danger, .badge-absent, .badge-inactive {
+    background-color: var(--danger-light);
+    color: var(--danger);
+}
+
+.badge-warning, .badge-late, .badge-pending {
+    background-color: var(--warning-light);
+    color: var(--warning);
+}
+
+.badge-info, .badge-student {
+    background-color: var(--info-light);
+    color: var(--info);
+}
+
+.badge-faculty {
+    background-color: var(--primary-soft);
+    color: var(--primary-dark);
+}
+
+.badge-admin {
+    background-color: var(--warning-light);
+    color: var(--warning);
+}
+
+.badge-neutral, .badge-other {
+    background-color: var(--surface-soft);
+    color: var(--text-secondary);
+}
+
+/* =========================================================
+   9. TOAST NOTIFICATIONS (replaces alert())
+   ========================================================= */
+
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9000;
+    background-color: var(--text-primary);
+    color: #fff;
+    padding: 0.85rem 1.2rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    font-size: var(--fs-body);
+    max-width: 380px;
+    white-space: pre-line;
+    animation: toastIn var(--transition-normal);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toast.is-success { background-color: var(--success); }
+.toast.is-error   { background-color: var(--danger); }
+.toast.is-warning { background-color: var(--warning); color: #fff; }
+.toast.is-info    { background-color: var(--info); }
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   10. LOADING STATES (skeletons + spinner)
+   ========================================================= */
+
+.state-loading {
+    color: var(--text-muted);
+    font-style: italic;
+    padding: var(--space-md);
+    text-align: center;
+}
+
+/* Spinner */
+.spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+.spinner-sm { width: 14px; height: 14px; border-width: 2px; }
+.spinner-lg { width: 28px; height: 28px; border-width: 3px; }
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Skeleton block for cards/tables */
+.skeleton {
+    background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border) 50%, var(--surface-soft) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-text {
+    height: 14px;
+    margin-bottom: 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-text:last-child { margin-bottom: 0; }
+.skeleton-text.short { width: 60%; }
+.skeleton-text.medium { width: 80%; }
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* =========================================================
+   11. EMPTY STATES
+   ========================================================= */
+
+.state-empty {
+    text-align: center;
+    padding: var(--space-lg) var(--space-md);
+    color: var(--text-muted);
+}
+
+.state-empty .empty-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+}
+
+.state-empty .empty-title {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.state-empty .empty-desc {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+
+/* =========================================================
+   12. ERROR STATES
+   ========================================================= */
+
+.state-error {
+    background-color: var(--danger-light);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: var(--fs-body);
+}
+
+/* =========================================================
+   13. MODAL SYSTEM
+   ========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 43, 43, 0.55);
+    z-index: 8000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    animation: fadeIn var(--transition-fast);
+}
+
+.modal {
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn var(--transition-normal);
+}
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 {
+    font-size: var(--fs-h3);
+    margin: 0;
+}
+
+.modal-head .icon-btn {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: var(--space-md);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.modal-info {
+    background-color: var(--surface-soft);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+    font-size: var(--fs-small);
+    color: var(--text-secondary);
+    line-height: var(--lh-relaxed);
+}
+
+.modal-info strong {
+    color: var(--text-primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =========================================================
+   14. LAYOUT HELPERS
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-md);
+}
+
+/* =========================================================
+   15. UTILITY CLASSES
+   ========================================================= */
+
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+.text-muted   { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-success { color: var(--success); }
+.text-danger  { color: var(--danger); }
+.text-warning { color: var(--warning); }
+.text-primary { color: var(--primary-dark); }
+
+.font-bold { font-weight: var(--fw-bold); }
+.font-semibold { font-weight: var(--fw-semibold); }
+.font-medium { font-weight: var(--fw-medium); }
+
+.fs-small { font-size: var(--fs-small); }
+.fs-xs    { font-size: var(--fs-xs); }
+
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+
+.hidden { display: none !important; }
+
+/* =========================================================
+   16. RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    :root {
+        --fs-h1: 1.875rem;
+        --fs-h2: 1.375rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    :root {
+        --fs-h1: 1.5rem;
+        --fs-h2: 1.25rem;
+        --fs-h3: 1.125rem;
+        --space-md: 1rem;
+        --space-lg: 2rem;
+        --space-xl: 3rem;
+    }
+
+    .toast {
+        left: var(--space-sm);
+        right: var(--space-sm);
+        max-width: none;
+        bottom: var(--space-sm);
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .btn {
+        padding: 0.55rem 1rem;
+        font-size: var(--fs-small);
+    }
+
+    .card {
+        padding: var(--space-sm);
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   17. SCROLLBAR (subtle, modern)
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-soft);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* =========================================================
+   18. PRINT (basic — for academic transcripts if needed)
+   ========================================================= */
+
+@media print {
+    .topbar, .sidebar, .sidebar-overlay, .toast, .modal-backdrop {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body {
+        background: #fff;
+    }
+}

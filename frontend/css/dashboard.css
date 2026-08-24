@@ -1,0 +1,95 @@
+/* =========================================================
+   IntelliClass — frontend/css/dashboard.css
+   Placeholder dashboard styles shared by student/faculty/admin.
+   ========================================================= */
+
+.dash-body {
+    background-color: var(--color-bg-soft);
+    min-height: 100vh;
+}
+
+.dash-navbar {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.dash-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.dash-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+}
+
+.dash-role-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dash-main {
+    padding-block: var(--space-xl);
+}
+
+.dash-card {
+    background-color: var(--color-white);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+.dash-card h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.dash-card p {
+    margin-bottom: var(--space-sm);
+    line-height: 1.7;
+}
+
+.dash-placeholder-tag {
+    display: inline-block;
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--space-md);
+}
+
+.dash-loading {
+    color: var(--color-text-soft);
+    font-style: italic;
+}
+
+.dash-error {
+    color: #b91c1c;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-md);
+}

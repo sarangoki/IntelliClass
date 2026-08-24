@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliClass — Smart Classroom Management System. One platform for students, faculty, and administrators.">
+    <title>IntelliClass — Smart Classroom Management</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== Navigation Bar ===== -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="IntelliClass home">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#roles">Roles</a>
+                <a href="#how">How It Works</a>
+                <a href="#contact">Contact</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== Hero Section ===== -->
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="hero-badge">Smart Classroom Management System</span>
+                <h1 class="hero-title">One platform for students, faculty, and administrators.</h1>
+                <p class="hero-subtitle">
+                    IntelliClass streamlines classroom activities — attendance, assignments,
+                    marks, timetables, announcements, and messaging — in a single,
+                    responsive interface designed for modern education.
+                </p>
+                <div class="hero-actions">
+                    <a href="login.html" class="btn btn-primary btn-lg">Get Started</a>
+                    <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">About IntelliClass</h2>
+                    <p class="section-subtitle">A complete academic workflow in one place.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            IntelliClass is a Smart Classroom Management System built to modernize
+                            how educational institutions handle daily operations. From student and
+                            faculty management to attendance tracking, assignments, marks, timetables,
+                            and announcements — the entire classroom workflow lives under one
+                            responsive interface.
+                        </p>
+                        <p>
+                            Built with a lightweight HTML, CSS, and Vanilla JavaScript frontend and a
+                            Node.js, Express, and MySQL backend, the system is modular, maintainable,
+                            and designed to grow with your institution.
+                        </p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="about-stat-value">3</div>
+                            <div class="about-stat-label">Role-based dashboards</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-value">13</div>
+                            <div class="about-stat-label">Database tables</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-value">70+</div>
+                            <div class="about-stat-label">REST API endpoints</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Features ===== -->
+        <section class="section section-alt" id="features">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Features</h2>
+                    <p class="section-subtitle">Everything you need to run a modern classroom.</p>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📚</div>
+                        <h3>Course Management</h3>
+                        <p>Create courses, assign faculty, enroll students, and manage the full academic lifecycle.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✓</div>
+                        <h3>Attendance Tracking</h3>
+                        <p>Mark attendance with bulk entry, view per-course summaries, and track percentages.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📄</div>
+                        <h3>Assignments &amp; Submissions</h3>
+                        <p>Create assignments, collect text submissions, and grade with feedback — all in one flow.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">★</div>
+                        <h3>Marks &amp; Grades</h3>
+                        <p>Record assessment marks with automatic percentage calculation and remarks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">⏱</div>
+                        <h3>Timetable</h3>
+                        <p>Weekly schedule with classroom booking and conflict detection built in.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📢</div>
+                        <h3>Announcements</h3>
+                        <p>Global, role-targeted, or course-specific announcements with expiry control.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✉</div>
+                        <h3>Messaging</h3>
+                        <p>Direct student–faculty communication with inbox, sent, and unread tracking.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔔</div>
+                        <h3>Notifications</h3>
+                        <p>Live notification summaries — unread messages, pending assignments, new grades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Role-based benefits ===== -->
+        <section class="section" id="roles">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">Built for Every Role</h2>
+                    <p class="section-subtitle">Tailored dashboards for students, faculty, and administrators.</p>
+                </div>
+                <div class="role-grid">
+                    <div class="role-card role-student">
+                        <div class="role-header">
+                            <span class="role-icon" aria-hidden="true">🎓</span>
+                            <h3>Students</h3>
+                        </div>
+                        <ul class="role-list">
+                            <li>View enrolled courses and faculty</li>
+                            <li>Track attendance percentages</li>
+                            <li>Submit assignments online</li>
+                            <li>Check marks and grades</li>
+                            <li>View weekly timetable</li>
+                            <li>Message faculty directly</li>
+                        </ul>
+                        <a href="student/dashboard.html" class="btn btn-secondary btn-sm">Student Portal</a>
+                    </div>
+                    <div class="role-card role-faculty">
+                        <div class="role-header">
+                            <span class="role-icon" aria-hidden="true">👨‍🏫</span>
+                            <h3>Faculty</h3>
+                        </div>
+                        <ul class="role-list">
+                            <li>Manage courses you teach</li>
+                            <li>Mark attendance (single or bulk)</li>
+                            <li>Create and grade assignments</li>
+                            <li>Enter and update marks</li>
+                            <li>Post course announcements</li>
+                            <li>Message enrolled students</li>
+                        </ul>
+                        <a href="faculty/dashboard.html" class="btn btn-secondary btn-sm">Faculty Portal</a>
+                    </div>
+                    <div class="role-card role-admin">
+                        <div class="role-header">
+                            <span class="role-icon" aria-hidden="true">⚙</span>
+                            <h3>Administrators</h3>
+                        </div>
+                        <ul class="role-list">
+                            <li>Manage all users and roles</li>
+                            <li>Create courses and classrooms</li>
+                            <li>Enroll students and assign faculty</li>
+                            <li>Manage timetable with conflict detection</li>
+                            <li>Post system-wide announcements</li>
+                            <li>Activate/deactivate accounts safely</li>
+                        </ul>
+                        <a href="admin/dashboard.html" class="btn btn-secondary btn-sm">Admin Portal</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== How It Works ===== -->
+        <section class="section section-alt" id="how">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">A simple, connected academic workflow.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Admin Sets Up</h3>
+                        <p>Administrators create courses, assign faculty, enroll students, and set up the timetable.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Faculty Manages</h3>
+                        <p>Faculty create assignments, mark attendance, grade submissions, and post announcements.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Students Engage</h3>
+                        <p>Students view courses, submit assignments, check grades, and communicate with faculty.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Everyone Connects</h3>
+                        <p>Messaging and notifications keep the entire institution in sync — no missed updates.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact / CTA ===== -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="cta-card">
+                    <h2 class="section-title">Ready to Get Started?</h2>
+                    <p class="section-subtitle">
+                        Log in with your IntelliClass account to access your role-based dashboard.
+                    </p>
+                    <a href="login.html" class="btn btn-primary btn-lg">Login to IntelliClass</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark">IC</span>
+                <span class="brand-name">IntelliClass</span>
+            </div>
+            <p class="footer-text">
+                Smart Classroom Management System for students, faculty, and administrators.
+            </p>
+            <p class="footer-copy">
+                &copy; <span id="year"></span> IntelliClass. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
